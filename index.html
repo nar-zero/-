@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBP → JPY</title>
+<style>
+body {
+  font-family: -apple-system, sans-serif;
+  text-align: center;
+  margin-top: 60px;
+}
+input {
+  font-size: 24px;
+  padding: 10px;
+  width: 200px;
+}
+.result {
+  font-size: 32px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h2>ポンド → 円</h2>
+
+<input type="number" id="gbp" placeholder="GBP" autofocus>
+
+<div class="result" id="result">¥0</div>
+
+<script>
+const rate = 200;
+
+const input = document.getElementById('gbp');
+const result = document.getElementById('result');
+
+input.addEventListener('input', () => {
+  const jpy = input.value * rate;
+  result.textContent = "¥" + Number(jpy).toLocaleString();
+});
+</script>
+
+</body>
+</html>
